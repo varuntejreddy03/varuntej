@@ -7,16 +7,19 @@ export default function Footer({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
   const linkClass = `transition-colors ${dark ? 'hover:text-white' : 'hover:text-ink'}`;
 
   return (
-    <footer className={`border-t ${dark ? 'border-white/10' : 'border-line'}`}>
+    <footer className={`border-t ${dark ? 'border-white/10 bg-night' : 'border-line bg-paper'}`}>
       <div
-        className={`mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-8 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:py-10 lg:text-sm ${
-          dark ? 'text-white/50' : 'text-muted-foreground'
+        className={`mx-auto flex max-w-[1160px] flex-col gap-3 px-5 py-8 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:px-8 ${
+          dark ? 'text-white/55' : 'text-muted-foreground'
         }`}
       >
-        <p>
-          © {new Date().getFullYear()} {owner.name} · Websites &amp; custom software, Hyderabad
+        <p className="font-mono text-xs">
+          © {new Date().getFullYear()} {owner.name} · {owner.location}
         </p>
-        <div className="flex gap-5">
+        <div className="flex flex-wrap gap-5 font-medium">
+          <a href={`mailto:${owner.email}`} className={linkClass}>
+            Email
+          </a>
           <a href={owner.github} target="_blank" rel="noreferrer" className={linkClass}>
             GitHub
           </a>
@@ -27,7 +30,7 @@ export default function Footer({ tone = 'light' }: { tone?: 'light' | 'dark' }) 
             Resume
           </a>
           <a href={dark ? '/' : '#home'} className={linkClass}>
-            {dark ? 'Portfolio' : 'Back to top'}
+            {dark ? 'Portfolio' : 'Back to top ↑'}
           </a>
         </div>
       </div>

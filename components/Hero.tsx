@@ -1,160 +1,404 @@
 'use client';
 
-// Hero: pitch + CTAs on the left, a collage of real work on the right; stats row and client names below.
-import type { RefObject } from 'react';
-import Icon from '@/components/Icon';
-import SitePreview from '@/components/SitePreview';
-import { useMagnetic } from '@/hooks/useMagnetic';
-import { sitesShipped } from '@/lib/content';
-import { industryCounts, shippedCountries } from '@/lib/shipped';
+// Hero: Simple English editorial pitch, Obsidian interactive Desktop/Mobile live product showcase with PiP preview, and client brand ticker.
+import { useEffect, useState } from 'react';
+import Icon, { type IconName } from '@/components/Icon';
+import { owner, sitesShipped } from '@/lib/content';
 
-const trustedBy = [
-  { name: 'Brent Street Pizza', serif: false },
-  { name: 'Almacura', serif: true },
-  { name: 'TelicomLink', serif: false },
-  { name: 'Aikya Spaces', serif: true },
-  { name: 'The Market Titans', serif: false },
-  { name: 'Prime Boda', serif: false },
+type SpotlightTab = {
+  id: string;
+  label: string;
+  badge: string;
+  title: string;
+  subtitle: string;
+  domain: string;
+  glow: string;
+  desktopImage: string;
+  mobileImage: string;
+  url?: string;
+  statText: string;
+  statIcon: IconName;
+  targetAnchor: string;
+};
+
+const spotlightTabs: SpotlightTab[] = [
+  {
+    id: 'flymeds',
+    label: 'FlyMeds',
+    badge: 'Live Store',
+    title: 'Online Pharmacy · 5,200+ Medicines',
+    subtitle: 'Search results in 28ms, prescription upload, and smooth checkout.',
+    domain: 'flymeds.in',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.28), transparent 72%)',
+    desktopImage: '/previews/flymeds-desktop.jpg',
+    mobileImage: '/previews/flymeds-mobile.jpg',
+    url: 'https://flymeds.in',
+    statText: '15x faster search',
+    statIcon: 'zap',
+    targetAnchor: '#flymeds',
+  },
+  {
+    id: 'drive-shine',
+    label: 'Drive Shine',
+    badge: '12 Cities',
+    title: 'Car Inspection Website & Android App',
+    subtitle: 'Works completely offline in parking garages with instant PDF reports.',
+    domain: 'driveshine.co.in',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.25), transparent 72%)',
+    desktopImage: '/previews/driveshine-desktop.jpg',
+    mobileImage: '/previews/driveshine-mobile.jpg',
+    url: 'https://driveshine.co.in',
+    statText: '680+ audits done',
+    statIcon: 'shield',
+    targetAnchor: '#drive-shine',
+  },
+  {
+    id: 'waybond',
+    label: 'WayBond',
+    badge: 'Startup Build',
+    title: 'Social Travel App & Website (Ongoing)',
+    subtitle: 'Plan trips together, vote on itineraries, and chat with companions.',
+    domain: 'waybond · active build',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.26), transparent 72%)',
+    desktopImage: '/previews/waybond-desktop.jpg',
+    mobileImage: '/previews/waybond-mobile.jpg',
+    statText: '82 screens · 57 APIs',
+    statIcon: 'smartphone',
+    targetAnchor: '#waybond',
+  },
+  {
+    id: 'client-platforms',
+    label: 'Nova Sitara',
+    badge: '60+ Sites',
+    title: 'Business Portals & Ordering Platforms',
+    subtitle: 'Custom admin panels, live kitchen orders, and company websites.',
+    domain: 'novasitara.com',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.28), transparent 72%)',
+    desktopImage: '/previews/novasitara-desktop.jpg',
+    mobileImage: '/previews/novasitara-mobile.jpg',
+    url: 'https://novasitara.com',
+    statText: `${sitesShipped}+ live launches`,
+    statIcon: 'globe',
+    targetAnchor: '#client-platforms',
+  },
 ];
 
-function PhoneMock() {
-  const fields = ['Outlet', 'Cash collected', 'UPI collected', 'Closing stock'];
-  return (
-    <div className="h-full rounded-[28px] bg-ink p-1.5 shadow-[0_32px_64px_-24px_rgba(21,20,15,0.45)] sm:rounded-[34px] sm:p-2">
-      <div className="flex h-full flex-col gap-2 rounded-[22px] bg-white px-3 py-4 sm:gap-2.5 sm:rounded-[27px] sm:px-4 sm:py-5">
-        <div className="flex items-center justify-between">
-          <span className="font-heading text-[10px] font-bold sm:text-xs">OptiFirst POS</span>
-          <span className="hidden text-[10px] text-[#6B685F] sm:inline">Daily report</span>
-        </div>
-        <p className="font-heading text-sm font-semibold tracking-[-0.02em] sm:text-[17px]">Today&apos;s sales</p>
-        {fields.map((field, index) => (
-          <div key={field} className={`flex flex-col gap-1 ${index === 0 ? 'hidden sm:flex' : ''}`}>
-            <span className="hidden text-[10px] font-semibold text-ink-soft sm:block">{field}</span>
-            <span className="flex h-[26px] items-center rounded-lg border border-line px-2 text-[9px] text-[#6B685F] sm:h-[30px] sm:px-2.5 sm:text-[11px]">
-              <span className="sm:hidden">{field}</span>
-              <span className="hidden sm:inline">{index === 0 ? 'Select outlet' : index === 3 ? 'Enter count' : 'Enter amount'}</span>
-            </span>
-          </div>
-        ))}
-        <span className="mt-auto flex h-8 items-center justify-center rounded-[10px] bg-primary text-[10px] font-semibold text-white sm:h-9 sm:text-xs">
-          Submit report
-        </span>
-      </div>
-    </div>
-  );
-}
+const marqueeBrands = [
+  'FlyMeds · Pharmacy',
+  'Drive Shine · Auto PDI',
+  'WayBond · Social Travel',
+  'Nova Sitara · Consulting',
+  'Palavu Centre · Ordering',
+  'Brent Street Pizza · AU',
+  'Story Online · Apparel',
+  'TelicomLink · Networks',
+  'Aikya Spaces · Interiors',
+  'The Market Titans · Finance',
+  'Almacura · Healthcare',
+];
 
 export default function Hero() {
-  const primaryBtnRef = useMagnetic() as RefObject<HTMLAnchorElement>;
+  const [activeId, setActiveId] = useState<string>('flymeds');
+  const [viewMode, setViewMode] = useState<'desktop' | 'mobile'>('desktop');
+  const [autoPlay, setAutoPlay] = useState<boolean>(true);
+  const [copied, setCopied] = useState(false);
 
-  const stats = [
-    { value: String(sitesShipped), label: 'Business websites live' },
-    { value: String(industryCounts.length), label: 'Industries served' },
-    { value: String(shippedCountries.length), label: 'Countries: India, UK, US, Australia' },
-    { value: '1', label: 'POS software product shipped' },
+  const active = spotlightTabs.find((tab) => tab.id === activeId) ?? spotlightTabs[0];
+
+  useEffect(() => {
+    if (!autoPlay) return;
+    const timer = window.setInterval(() => {
+      setActiveId((prev) => {
+        const currentIndex = spotlightTabs.findIndex((t) => t.id === prev);
+        return spotlightTabs[(currentIndex + 1) % spotlightTabs.length].id;
+      });
+    }, 5500);
+    return () => window.clearInterval(timer);
+  }, [autoPlay]);
+
+  function selectTab(id: string) {
+    setAutoPlay(false);
+    setActiveId(id);
+  }
+
+  function selectView(mode: 'desktop' | 'mobile') {
+    setAutoPlay(false);
+    setViewMode(mode);
+  }
+
+  async function copyEmail() {
+    try {
+      await navigator.clipboard.writeText(owner.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      window.location.href = `mailto:${owner.email}`;
+    }
+  }
+
+  const quickStats: { icon: IconName; value: string; label: string }[] = [
+    { icon: 'globe', value: `${sitesShipped}+`, label: 'Live client websites launched across 4 countries' },
+    { icon: 'zap', value: '28ms', label: 'Instant medicine search across 5,200+ items' },
+    { icon: 'smartphone', value: '680+', label: 'Offline car inspections & 15,700+ photos' },
+    { icon: 'map-pin', value: '4 Countries', label: 'India, UK, United States & Australia' },
   ];
 
   return (
-    <>
-      <section id="home" className="pt-[68px] lg:pt-[88px]">
-        <div className="mx-auto grid max-w-[1200px] gap-12 px-5 pt-7 sm:px-8 lg:grid-cols-[minmax(0,1fr)_520px] lg:gap-14 lg:pt-16">
-          <div className="flex flex-col items-start">
-            <div className="inline-flex h-8 items-center gap-2.5 rounded-full border border-line bg-surface px-3.5 text-[13px] font-medium text-ink-soft sm:h-9 sm:px-4 sm:text-sm">
-              <span className="h-2 w-2 rounded-full bg-[#1A9E5A]" />
-              Available for new projects<span className="hidden sm:inline"> · Hyderabad, India</span>
+    <section
+      id="home"
+      className="relative overflow-x-clip engineering-grid border-b border-line pb-10 pt-[88px] lg:pb-12 lg:pt-[104px]"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-b from-paper/30 via-transparent to-paper"
+      />
+
+      <div className="relative mx-auto max-w-[1160px] px-5 sm:px-8">
+        <div className="grid items-center gap-8 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] lg:gap-10">
+          {/* Left column: Simple clear pitch + visible CTAs */}
+          <div className="flex min-w-0 flex-col items-start">
+            <div className="hero-stagger inline-flex max-w-full items-center gap-2 rounded-full border border-line bg-surface px-3.5 py-1.5 font-mono text-[11px] font-medium text-ink-soft shadow-card">
+              <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
+              <span className="truncate">Open to Full-Time Roles &amp; Freelance Work · Hyderabad</span>
             </div>
 
-            <h1 className="mt-6 font-heading text-[44px] font-semibold leading-[1.02] tracking-[-0.04em] text-ink sm:mt-7 sm:text-[60px] lg:text-[76px] lg:leading-none">
-              Websites and custom software for businesses{' '}
-              <span className="font-serif font-normal italic tracking-[-0.01em] text-primary">ready to grow.</span>
+            <h1 className="hero-stagger hero-delay-1 mt-5 font-heading text-[36px] font-bold leading-[1.06] tracking-[-0.04em] text-ink sm:text-[48px] lg:text-[54px]">
+              I build fast websites, mobile apps &amp; <span className="text-primary">clean software.</span>
             </h1>
 
-            <p className="mt-5 max-w-[560px] text-[17px] leading-[1.6] text-muted-foreground sm:mt-7 lg:text-[19px]">
-              I&apos;m Varun Tej, a full stack developer in Hyderabad. I&apos;ve designed, built and launched{' '}
-              <strong className="font-semibold text-ink">{sitesShipped} websites</strong> for restaurants, clinics,
-              interiors studios and logistics firms, plus the ordering platforms and POS software behind them.
+            <p className="hero-stagger hero-delay-2 mt-4 max-w-[540px] text-[15.5px] leading-[1.65] text-ink-soft sm:text-[17px]">
+              Hi, I&apos;m <strong className="font-semibold text-ink">Varun Tej Reddy</strong>—a Full Stack &amp; Mobile Software Engineer. Across <strong className="font-semibold text-ink">StaffArc</strong> and freelance projects, I&apos;ve launched <strong className="font-semibold text-ink">{sitesShipped}+ real websites</strong>, online stores, and mobile apps from start to finish.
             </p>
 
-            <div className="mt-7 flex w-full flex-col gap-2.5 sm:mt-9 sm:w-auto sm:flex-row sm:gap-3">
+            {/* Primary CTA actions wrapping cleanly at 390px */}
+            <div className="hero-stagger hero-delay-3 mt-6 flex w-full flex-wrap items-center gap-2.5">
               <a
-                ref={primaryBtnRef}
-                href="#contact"
-                className="inline-flex h-14 items-center justify-center gap-2.5 rounded-full bg-primary px-7 text-base font-semibold text-white transition-colors hover:bg-primary-hover"
+                href="#work"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-full bg-ink px-5 text-[13.5px] font-semibold text-white transition-all hover:-translate-y-0.5 hover:bg-primary"
               >
-                Start a project
-                <Icon name="arrow-right" className="h-[18px] w-[18px]" />
+                <Icon name="layers" className="h-4 w-4" />
+                See my work
               </a>
-              <a
-                href="#shipped"
-                className="inline-flex h-14 items-center justify-center rounded-full border border-[#CFCAC0] bg-surface px-7 text-base font-semibold text-ink transition-colors hover:border-ink"
+
+              <button
+                type="button"
+                onClick={copyEmail}
+                className="inline-flex h-11 max-w-full shrink-0 items-center justify-center gap-2 rounded-full border border-line bg-surface px-4 font-mono text-[11.5px] font-medium text-ink transition-all hover:border-ink/40"
               >
-                See {sitesShipped} live sites
+                <Icon
+                  name={copied ? 'check' : 'copy'}
+                  className={`h-3.5 w-3.5 ${copied ? 'text-emerald-600' : 'text-primary'}`}
+                />
+                <span className="truncate">{copied ? 'Copied email!' : owner.email}</span>
+              </button>
+
+              <a
+                href="/resume"
+                className="inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-full px-3 text-[13.5px] font-semibold text-ink-soft transition-colors hover:text-primary"
+              >
+                <Icon name="file-text" className="h-3.5 w-3.5" />
+                Resume
               </a>
             </div>
-
-            <p className="mt-6 text-sm leading-[1.6] text-muted-foreground sm:mt-10">
-              <span className="mr-2 font-semibold text-ink">Clients in</span>
-              {shippedCountries.join(' · ')}
-            </p>
           </div>
 
-          <div className="relative mx-auto aspect-[520/660] w-full max-w-[520px]" aria-label="Examples of recent work">
-            <div className="absolute right-0 top-0 w-[73%]">
-              <SitePreview name="TelicomLink" industry="Technology" url="https://telicomlink.com" width={760} eager />
+          {/* Right column: Dark Obsidian Studio Showcase with Desktop/Mobile + Floating Phone PiP */}
+          <div className="hero-stagger hero-delay-4 min-w-0 w-full rounded-2xl border border-white/10 bg-night p-4 text-white shadow-elevated studio-grain sm:p-5">
+            {/* Project tabs + Play/Pause cycle */}
+            <div className="flex items-center gap-1.5">
+              <div
+                className="grid min-w-0 flex-1 grid-cols-4 gap-1 rounded-xl border border-white/10 bg-white/5 p-1"
+                role="tablist"
+                aria-label="Project previews"
+              >
+                {spotlightTabs.map((tab) => {
+                  const isActive = tab.id === active.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      onClick={() => selectTab(tab.id)}
+                      className={`min-w-0 truncate rounded-lg px-1 py-1.5 font-mono text-[10px] font-semibold tracking-tight transition-all sm:text-[11px] ${
+                        isActive ? 'bg-white text-ink shadow-card' : 'text-white/65 hover:text-white'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => setAutoPlay((prev) => !prev)}
+                aria-label={autoPlay ? 'Pause slideshow' : 'Play slideshow'}
+                title={autoPlay ? 'Pause auto-rotate' : 'Resume auto-rotate'}
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/75 transition-colors hover:bg-white/15 hover:text-white"
+              >
+                <Icon name={autoPlay ? 'pause' : 'play'} className="h-3.5 w-3.5" />
+              </button>
             </div>
-            <div className="absolute left-0 top-[30%] w-[77%]">
-              <SitePreview name="Brent Street Pizza" industry="Food & Hospitality" url="https://brentstreetpizza.com.au" width={800} eager />
+
+            {/* Interactive Title + Web/Phone Device Toggle */}
+            <div className="mt-3.5 flex items-center justify-between gap-2">
+              <div className="min-w-0">
+                <p className="truncate font-heading text-[14.5px] font-bold text-white sm:text-[15.5px]">{active.title}</p>
+                <p className="truncate text-[12px] text-white/65">{active.subtitle}</p>
+              </div>
+
+              <div
+                className="flex shrink-0 items-center gap-1 rounded-full border border-white/15 bg-white/5 p-0.5"
+                role="group"
+                aria-label="Switch device view"
+              >
+                <button
+                  type="button"
+                  onClick={() => selectView('desktop')}
+                  aria-label="Desktop view"
+                  aria-pressed={viewMode === 'desktop'}
+                  className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-all ${
+                    viewMode === 'desktop' ? 'bg-white text-ink' : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  <Icon name="monitor" className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Web</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => selectView('mobile')}
+                  aria-label="Mobile view"
+                  aria-pressed={viewMode === 'mobile'}
+                  className={`inline-flex h-7 items-center gap-1 rounded-full px-2.5 text-[11px] font-semibold transition-all ${
+                    viewMode === 'mobile' ? 'bg-white text-ink' : 'text-white/70 hover:text-white'
+                  }`}
+                >
+                  <Icon name="smartphone" className="h-3.5 w-3.5" />
+                  <span className="hidden sm:inline">Phone</span>
+                </button>
+              </div>
             </div>
-            <div className="absolute right-0 top-[36%] h-[64%] w-[41%]">
-              <PhoneMock />
-            </div>
-            <div className="absolute left-[4.6%] top-[76%] flex w-[60%] items-center gap-3 rounded-2xl border border-line bg-white px-3.5 py-3 shadow-[0_20px_40px_-20px_rgba(21,20,15,0.30)] sm:w-[52%] sm:px-4 sm:py-3.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-accent-soft text-[#2439C9] sm:h-10 sm:w-10">
-                <Icon name="bell" className="h-5 w-5" />
-              </span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-[13px] font-semibold text-ink sm:text-sm">New order received</span>
-                <span className="mt-0.5 block truncate text-[11px] text-muted-foreground sm:text-xs">Palavu Centre · live admin</span>
-              </span>
-              <span className="h-2 w-2 shrink-0 rounded-full bg-[#1A9E5A]" />
+
+            {/* Obsidian Studio Visual Stage */}
+            <div className="group relative mt-3.5 flex h-[235px] items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-black/50 sm:h-[258px]">
+              {/* Dynamic ambient color spotlight per active product */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ background: active.glow }} />
+
+              {viewMode === 'desktop' ? (
+                <div className="relative h-full w-full p-2.5 pb-0 sm:p-3.5 sm:pb-0">
+                  {/* Framed Browser Window */}
+                  <div className="flex h-full w-full flex-col overflow-hidden rounded-t-xl border border-white/15 bg-black shadow-2xl">
+                    <div className="flex h-6 shrink-0 items-center justify-between border-b border-white/10 bg-[#1B1B1A] px-3">
+                      <div className="flex items-center gap-1.5">
+                        <span className="h-2 w-2 rounded-full bg-[#FF5F56]" />
+                        <span className="h-2 w-2 rounded-full bg-[#FFBD2E]" />
+                        <span className="h-2 w-2 rounded-full bg-[#27C93F]" />
+                      </div>
+                      <span className="truncate font-mono text-[10px] text-white/60">{active.domain}</span>
+                      <a
+                        href={active.url ?? active.targetAnchor}
+                        target={active.url ? '_blank' : undefined}
+                        rel={active.url ? 'noreferrer' : undefined}
+                        aria-label={`Open ${active.label}`}
+                        className="inline-flex items-center gap-0.5 font-mono text-[10px] font-semibold text-accent-light hover:text-white"
+                      >
+                        {active.url ? 'Live' : 'Details'}
+                        <Icon name="arrow-up-right" className="h-2.5 w-2.5" />
+                      </a>
+                    </div>
+                    <div className="relative flex-1 overflow-hidden">
+                      <img
+                        key={`${active.id}-desktop`}
+                        src={active.desktopImage}
+                        alt={`${active.label} website preview`}
+                        className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Interactive Floating Phone PiP — click to switch to full Phone mode */}
+                  <button
+                    type="button"
+                    onClick={() => selectView('mobile')}
+                    aria-label={`Switch to ${active.label} phone view`}
+                    title="Click to inspect mobile app preview"
+                    className="absolute bottom-2.5 right-4 hidden aspect-[9/17] w-[82px] overflow-hidden rounded-[14px] border-2 border-white/25 bg-black shadow-2xl transition-all duration-300 hover:-translate-y-1 hover:border-accent-light sm:block"
+                  >
+                    <img
+                      key={`${active.id}-pip`}
+                      src={active.mobileImage}
+                      alt={`${active.label} phone preview`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </button>
+                </div>
+              ) : (
+                <div className="relative flex h-full w-full items-center justify-center p-3">
+                  <div className="h-full w-[134px] overflow-hidden rounded-[20px] border-[3px] border-white/25 bg-black shadow-2xl transition-transform duration-300 group-hover:scale-[1.03]">
+                    <img
+                      key={`${active.id}-mobile`}
+                      src={active.mobileImage}
+                      alt={`${active.label} mobile preview`}
+                      className="h-full w-full object-cover object-top"
+                    />
+                  </div>
+
+                  <a
+                    href={active.url ?? active.targetAnchor}
+                    target={active.url ? '_blank' : undefined}
+                    rel={active.url ? 'noreferrer' : undefined}
+                    className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-full border border-white/15 bg-black/80 px-3 py-1 font-mono text-[11px] font-semibold text-white backdrop-blur-sm transition-colors hover:bg-primary"
+                  >
+                    {active.url ? 'Visit live' : 'View details'}
+                    <Icon name="arrow-up-right" className="h-3 w-3" />
+                  </a>
+                </div>
+              )}
+
+              {/* Floating badge symbol on bottom-left */}
+              <div className="absolute bottom-2.5 left-2.5 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/80 px-3 py-1 font-mono text-[11px] font-semibold text-white shadow-card backdrop-blur-sm">
+                <Icon name={active.statIcon} className="h-3.5 w-3.5 text-accent-light" />
+                {active.statText}
+              </div>
             </div>
           </div>
         </div>
-      </section>
 
-      <section className="mx-auto mt-12 max-w-[1200px] px-5 sm:px-8 lg:mt-6">
-        <dl className="grid grid-cols-2 border-y border-line lg:grid-cols-4">
-          {stats.map((stat, index) => (
+        {/* Clean 4-column Proof Rail */}
+        <dl className="mt-9 grid grid-cols-2 border-t border-line pt-6 lg:grid-cols-4 lg:gap-6">
+          {quickStats.map((item, idx) => (
             <div
-              key={stat.label}
-              className={`flex flex-col-reverse justify-center gap-1.5 py-7 lg:gap-2.5 lg:py-[52px] ${
-                index % 2 === 1 ? 'border-l border-line pl-4 lg:pl-8' : 'pr-3'
-              } ${index >= 2 ? 'border-t border-line lg:border-t-0' : ''} ${index === 2 ? 'lg:border-l lg:pl-8' : ''}`}
+              key={item.label}
+              className={`py-2 ${idx % 2 === 1 ? 'border-l border-line pl-4 lg:pl-6' : 'pr-3'} ${
+                idx >= 2 ? 'lg:border-l lg:border-line lg:pl-6' : ''
+              }`}
             >
-              <dt className="text-[13px] text-muted-foreground lg:text-[15px]">{stat.label}</dt>
-              <dd className="font-heading text-[44px] font-semibold leading-none tracking-[-0.04em] text-ink lg:text-[64px]">{stat.value}</dd>
+              <dt className="flex items-center gap-2 font-heading text-[24px] font-bold tracking-[-0.03em] text-ink sm:text-[32px]">
+                <Icon name={item.icon} className="h-5 w-5 text-primary" />
+                {item.value}
+              </dt>
+              <dd className="mt-1 text-[13px] leading-[1.45] text-muted-foreground">{item.label}</dd>
             </div>
           ))}
         </dl>
-      </section>
 
-      <section className="mx-auto max-w-[1200px] px-5 py-10 sm:px-8" aria-label="Clients">
-        <p className="text-[13px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Trusted by businesses like</p>
-        <ul className="mt-5 flex flex-wrap items-center gap-x-8 gap-y-3 text-ink-soft lg:justify-between">
-          {trustedBy.map((client) => (
-            <li
-              key={client.name}
-              className={
-                client.serif
-                  ? 'font-serif text-[22px] italic lg:text-[26px]'
-                  : 'font-heading text-[18px] font-semibold tracking-[-0.02em] lg:text-[22px]'
-              }
-            >
-              {client.name}
-            </li>
-          ))}
-        </ul>
-      </section>
-    </>
+        {/* Smooth Client Launches Ribbon */}
+        <div className="marquee mt-6 overflow-hidden rounded-full border border-line bg-surface/95 py-2.5 shadow-card">
+          <div className="marquee-track flex w-max items-center gap-6 px-4">
+            {[...marqueeBrands, ...marqueeBrands].map((brand, idx) => (
+              <a
+                key={`${brand}-${idx}`}
+                href="#shipped"
+                className="inline-flex shrink-0 items-center gap-2.5 font-mono text-[11.5px] font-medium text-ink-soft transition-colors hover:text-primary"
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-primary/70" />
+                {brand}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }

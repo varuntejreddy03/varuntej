@@ -1,4 +1,4 @@
-// Tailwind config — paper/ink portfolio design system.
+// Tailwind config — Gallery Alabaster, Obsidian Ink, Sapphire Cobalt, JetBrains Mono precision.
 import type { Config } from 'tailwindcss';
 
 const config: Config = {
@@ -12,39 +12,40 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: '#2F4BFF',
-        'primary-hover': '#1E36E0',
-        paper: '#F5F3EE',
-        ink: '#15140F',
-        'ink-soft': '#3A3833',
+        primary: '#2563EB',
+        'primary-hover': '#1D4ED8',
+        paper: '#FAFAF8',
+        ink: '#111110',
+        'ink-soft': '#3F3E3A',
         muted: {
-          DEFAULT: '#F1EFE9',
-          foreground: '#5E5B53',
+          DEFAULT: '#F2F1EC',
+          foreground: '#68655E',
         },
-        line: '#E2DED5',
-        night: '#121210',
+        line: '#E6E4DD',
+        night: '#141413',
         surface: '#FFFFFF',
         accent: {
-          DEFAULT: '#2F4BFF',
-          soft: '#E9ECFF',
-          light: '#A9B4FF',
+          DEFAULT: '#2563EB',
+          soft: '#EFF4FF',
+          light: '#93C5FD',
         },
       },
       fontFamily: {
-        sans: ['var(--font-body)', 'Figtree', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-display)', 'Bricolage Grotesque', 'system-ui', 'sans-serif'],
-        serif: ['var(--font-serif-display)', 'Georgia', 'serif'],
+        sans: ['var(--font-body)', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-display)', 'Space Grotesk', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'JetBrains Mono', 'monospace'],
       },
       boxShadow: {
-        card: '0 1px 3px rgba(0,0,0,0.05)',
-        'card-hover': '0 8px 24px -4px rgba(0,0,0,0.08)',
+        card: '0 1px 2px rgba(17, 17, 16, 0.04)',
+        'card-hover': '0 16px 40px -12px rgba(17, 17, 16, 0.09)',
+        'elevated': '0 24px 60px -15px rgba(17, 17, 16, 0.12)',
       },
       borderRadius: {
         '2xl': '16px',
-        '3xl': '20px',
+        '3xl': '24px',
       },
       maxWidth: {
-        container: '1200px',
+        container: '1160px',
       },
     },
   },

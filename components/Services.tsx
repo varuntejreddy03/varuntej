@@ -66,8 +66,8 @@ export default function Services() {
             return (
               <article
                 key={service.title}
-                className={`flex flex-col rounded-3xl p-6 sm:p-10 lg:rounded-[28px] ${
-                  dark ? 'bg-night text-white' : 'border border-line bg-surface'
+                className={`stagger-child flex flex-col rounded-3xl p-6 sm:p-10 lg:rounded-[28px] ${
+                  dark ? 'bg-night text-white card-hover-dark' : 'border border-line bg-surface card-hover'
                 }`}
               >
                 <span

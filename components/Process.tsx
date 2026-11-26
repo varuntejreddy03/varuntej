@@ -34,8 +34,13 @@ export default function Process() {
         </h2>
         <ol className="mt-7 grid gap-3 sm:grid-cols-2 sm:gap-6 lg:mt-14 lg:grid-cols-4">
           {steps.map((step, index) => (
-            <li key={step.title} className="border-t-2 border-ink pb-2 pt-5 lg:pt-7">
-              <p className="font-heading text-sm font-semibold text-primary lg:text-[15px]">{String(index + 1).padStart(2, '0')}</p>
+            <li
+              key={step.title}
+              className="stagger-child group border-t-2 border-ink pb-2 pt-5 transition-transform duration-300 hover:-translate-y-1 lg:pt-7"
+            >
+              <p className="font-heading text-sm font-semibold text-primary transition-colors group-hover:text-primary-hover lg:text-[15px]">
+                {String(index + 1).padStart(2, '0')}
+              </p>
               <h3 className="mt-2 font-heading text-[22px] font-semibold tracking-[-0.02em] lg:mt-3.5 lg:text-2xl">{step.title}</h3>
               <p className="mt-2 text-[15px] leading-[1.6] text-muted-foreground lg:mt-3 lg:text-base">{step.body}</p>
             </li>

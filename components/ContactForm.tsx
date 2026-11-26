@@ -4,21 +4,21 @@ import { useMemo, useState } from 'react';
 import Icon from '@/components/Icon';
 
 type FormState = { fullName: string; company: string; email: string; whatsapp: string; projectType: string; message: string; website: string };
-const init: FormState = { fullName: '', company: '', email: '', whatsapp: '', projectType: 'Business website', message: '', website: '' };
-const projectTypes = ['Business website', 'Custom software', 'Both', 'Not sure yet'];
+const init: FormState = { fullName: '', company: '', email: '', whatsapp: '', projectType: 'Custom Web / Mobile App', message: '', website: '' };
+const projectTypes = ['Custom Web / Mobile App', 'Business Website', 'AI Agent / Automation', 'Full-Time SWE Role'];
 
 export default function ContactForm() {
   const [f, setF] = useState<FormState>(init);
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle');
   const [notice, setNotice] = useState('');
   const msg = useMemo(
-    () => (status === 'success' ? 'Sent. You will hear back within a day.' : status === 'error' ? notice || 'Something went wrong.' : ''),
+    () => (status === 'success' ? 'Sent. You will hear back within 24 hours.' : status === 'error' ? notice || 'Something went wrong.' : ''),
     [notice, status],
   );
   const chg = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => setF((c) => ({ ...c, [e.target.name]: e.target.value }));
   const ic =
-    'h-12 w-full rounded-xl border border-line bg-paper px-3.5 text-base text-ink outline-none transition-colors placeholder:text-[#8A867C] focus:border-ink focus:bg-white lg:text-[15px]';
-  const lc = 'flex flex-col gap-1.5 text-sm font-semibold text-ink lg:gap-2';
+    'h-11 w-full rounded-xl border border-line bg-paper px-3.5 text-[14px] text-ink outline-none transition-colors placeholder:text-muted-foreground/70 focus:border-primary focus:bg-white';
+  const lc = 'flex flex-col gap-1.5 text-[13px] font-semibold text-ink';
 
   async function sub(e: React.FormEvent) {
     e.preventDefault();
@@ -39,15 +39,17 @@ export default function ContactForm() {
   }
 
   return (
-    <form className="flex flex-col gap-3.5 rounded-[20px] bg-white p-5 text-ink lg:gap-[18px] lg:rounded-3xl lg:p-9" onSubmit={sub}>
+    <form className="flex flex-col gap-4 rounded-2xl border border-line bg-surface p-5 text-ink sm:p-7" onSubmit={sub}>
       <fieldset>
-        <legend className="text-sm font-semibold">What do you need?</legend>
+        <legend className="font-mono text-[11px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+          Topic / Scope
+        </legend>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {projectTypes.map((type) => (
             <label
               key={type}
-              className={`inline-flex h-11 cursor-pointer items-center rounded-full px-4 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary lg:h-10 ${
-                f.projectType === type ? 'bg-ink font-semibold text-white' : 'border border-line font-medium hover:border-ink/40'
+              className={`inline-flex h-9 cursor-pointer items-center rounded-full px-3.5 text-[12px] transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-primary ${
+                f.projectType === type ? 'bg-ink font-semibold text-white' : 'border border-line bg-paper font-medium text-ink-soft hover:border-ink/40'
               }`}
             >
               <input type="radio" name="projectType" value={type} checked={f.projectType === type} onChange={chg} className="sr-only" />
@@ -63,12 +65,12 @@ export default function ContactForm() {
           <input className={ic} name="fullName" placeholder="Full name" value={f.fullName} onChange={chg} required />
         </label>
         <label className={lc}>
-          Business name
-          <input className={ic} name="company" placeholder="e.g. your restaurant" value={f.company} onChange={chg} required />
+          Company / Team
+          <input className={ic} name="company" placeholder="Startup or business name" value={f.company} onChange={chg} required />
         </label>
         <label className={lc}>
           Email
-          <input className={ic} name="email" type="email" placeholder="you@business.com" value={f.email} onChange={chg} required />
+          <input className={ic} name="email" type="email" placeholder="you@company.com" value={f.email} onChange={chg} required />
         </label>
         <label className={lc}>
           <span>
@@ -81,11 +83,11 @@ export default function ContactForm() {
         <input name="website" tabIndex={-1} autoComplete="off" value={f.website} onChange={chg} />
       </div>
       <label className={lc}>
-        Tell me about the project
+        Details
         <textarea
-          className={`${ic} h-[110px] resize-y py-3 lg:h-[130px]`}
+          className={`${ic} h-[108px] resize-y py-2.5`}
           name="message"
-          placeholder="What you do, what you need, and when you need it."
+          placeholder="Tell me about the engineering role, product scope, or timeline."
           value={f.message}
           onChange={chg}
           required
@@ -93,7 +95,7 @@ export default function ContactForm() {
       </label>
 
       {msg ? (
-        <p role="status" className={`rounded-xl px-4 py-3 text-sm font-medium ${status === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
+        <p role="status" className={`rounded-xl px-4 py-2.5 text-sm font-medium ${status === 'success' ? 'bg-emerald-50 text-emerald-700' : 'bg-red-50 text-red-700'}`}>
           {msg}
         </p>
       ) : null}
@@ -101,10 +103,10 @@ export default function ContactForm() {
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="flex h-14 items-center justify-center gap-2 rounded-full bg-ink text-base font-semibold text-white transition-colors hover:bg-[#2A2924] disabled:opacity-60"
+        className="flex h-12 items-center justify-center gap-2 rounded-full bg-ink text-sm font-semibold text-white transition-colors hover:bg-primary disabled:opacity-60"
       >
-        {status === 'loading' ? 'Sending…' : 'Send enquiry'}
-        <Icon name="arrow-right" className="h-[18px] w-[18px]" />
+        {status === 'loading' ? 'Sending...' : 'Send message'}
+        <Icon name="arrow-right" className="h-4 w-4" />
       </button>
     </form>
   );

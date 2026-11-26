@@ -1,85 +1,122 @@
 'use client';
 
-// About: illustrated portrait on the left, short bio, facts and profile links on the right.
+// About & Client Reviews: Plain English story, portrait, key facts with symbols, and real reviews.
 import Image from 'next/image';
 import Icon from '@/components/Icon';
-import { owner, sitesShipped } from '@/lib/content';
+import { owner, sitesShipped, testimonials } from '@/lib/content';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
-const facts = [
-  { label: 'Currently', value: 'Full Stack Developer Intern, StaffArc' },
-  { label: 'Also', value: 'Freelance full stack developer since 2025' },
-  { label: 'Studying', value: 'B.Tech CSE, KMCE Hyderabad · 2027' },
-  { label: 'Stack', value: 'React, Next.js, Node, FastAPI, Postgres, AWS' },
-];
-
-const links = [
-  { label: 'GitHub', href: owner.github },
-  { label: 'LinkedIn', href: owner.linkedin },
-  { label: 'Resume', href: '/resume' },
+const profileRows = [
+  { label: 'Focus', value: 'Full Stack Websites, React Native / Android Apps & Cloud Backends' },
+  { label: 'Work', value: 'StaffArc Developer Intern & Independent Freelancer since 2024' },
+  { label: 'Education', value: owner.education },
+  { label: 'Location', value: `${owner.location} · Open to Remote, Hybrid & On-Site` },
 ];
 
 export default function About() {
   const { ref, isVisible } = useScrollAnimation();
 
   return (
-    <section id="about" className="border-t border-line bg-surface py-[72px] lg:py-[110px]">
-      <div
-        ref={ref}
-        className={`mx-auto grid max-w-[1200px] gap-6 px-5 sm:px-8 lg:grid-cols-[420px_minmax(0,1fr)] lg:gap-[88px] section-fade ${
-          isVisible ? 'is-visible' : ''
-        }`}
-      >
-        <div className="flex flex-col gap-4">
-          <div className="flex h-[120px] w-[120px] items-center justify-center rounded-full border border-line bg-muted lg:h-[500px] lg:w-full lg:rounded-[28px] lg:border-0 lg:bg-[#EDEAE3]">
-            <Image
-              src="/criclelogo.png"
-              alt={`Illustrated portrait of ${owner.name}`}
-              width={300}
-              height={300}
-              className="h-[118px] w-[118px] rounded-full bg-white lg:h-[300px] lg:w-[300px]"
-            />
-          </div>
-          <p className="hidden text-sm text-muted-foreground lg:block">{owner.name} · Hyderabad, India</p>
-        </div>
-
-        <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-primary lg:text-[13px]">About me</p>
-          <h2 className="mt-3 font-heading text-[36px] font-semibold leading-[1.05] tracking-[-0.035em] lg:mt-4 lg:text-[52px] lg:leading-[1.04]">
-            Hi, I&apos;m Varun. <span className="font-serif font-normal italic tracking-[-0.01em]">I build, then I ship.</span>
-          </h2>
-          <p className="mt-4 text-base leading-[1.65] text-ink-soft lg:mt-6 lg:text-lg">
-            Most of what I know came from launching things. {sitesShipped} client websites taught me how to take a rough
-            brief and turn it into a site a business owner is proud to share.
-          </p>
-          <p className="mt-4 hidden text-lg leading-[1.65] text-muted-foreground sm:block">
-            The other half of my work is systems: ordering platforms, reporting tools, payments, realtime data and AI over
-            documents. I like the projects where a website stops being a brochure and starts running part of the business.
-          </p>
-
-          <dl className="mt-6 border-t border-line lg:mt-9">
-            {facts.map((fact) => (
-              <div key={fact.label} className="border-b border-line py-3.5 sm:grid sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-6 sm:py-4">
-                <dt className="text-[13px] text-muted-foreground sm:text-base">{fact.label}</dt>
-                <dd className="mt-1 text-[15px] font-semibold text-ink sm:mt-0 sm:text-base">{fact.value}</dd>
+    <section id="about" className="border-t border-line bg-surface py-16 lg:py-24">
+      <div ref={ref} className={`mx-auto max-w-[1160px] px-5 sm:px-8 section-fade ${isVisible ? 'is-visible' : 'is-pending'}`}>
+        <div className="grid items-start gap-10 lg:grid-cols-[310px_minmax(0,1fr)] lg:gap-14">
+          {/* Profile Card */}
+          <div className="flex flex-col items-start rounded-2xl border border-line bg-paper p-6">
+            <div className="flex items-center gap-4 lg:flex-col lg:items-start">
+              <Image
+                src="/criclelogo.png"
+                alt={`Portrait for ${owner.name}`}
+                width={104}
+                height={104}
+                priority
+                className="h-20 w-20 rounded-2xl border border-line bg-white object-contain lg:h-28 lg:w-28"
+              />
+              <div>
+                <h2 className="font-heading text-[20px] font-bold tracking-[-0.02em] text-ink">{owner.shortName}</h2>
+                <p className="mt-0.5 inline-flex items-center gap-1 font-mono text-xs text-primary">
+                  <Icon name="map-pin" className="h-3 w-3" />
+                  {owner.location}
+                </p>
               </div>
-            ))}
-          </dl>
+            </div>
 
-          <div className="mt-6 flex flex-wrap gap-2.5 lg:mt-8 lg:gap-3">
-            {links.map((link) => (
+            <div className="mt-5 flex w-full flex-col gap-2 border-t border-line pt-4">
               <a
-                key={link.label}
-                href={link.href}
-                target={link.href.startsWith('http') ? '_blank' : undefined}
-                rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-                className="inline-flex h-11 items-center gap-2 rounded-full border border-[#CFCAC0] px-5 text-[15px] font-semibold text-ink transition-colors hover:border-ink lg:h-[46px]"
+                href={owner.github}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[13px] font-semibold text-ink hover:bg-surface"
               >
-                {link.label}
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="code" className="h-3.5 w-3.5 text-muted-foreground" />
+                  GitHub (@varuntejreddy03)
+                </span>
+                <Icon name="arrow-up-right" className="h-3.5 w-3.5 text-muted-foreground" />
+              </a>
+              <a
+                href={owner.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[13px] font-semibold text-ink hover:bg-surface"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="briefcase" className="h-3.5 w-3.5 text-muted-foreground" />
+                  LinkedIn (/in/nvaruntej)
+                </span>
+                <Icon name="arrow-up-right" className="h-3.5 w-3.5 text-muted-foreground" />
+              </a>
+              <a
+                href="/resume"
+                className="flex items-center justify-between rounded-lg px-2 py-1.5 text-[13px] font-semibold text-primary hover:bg-surface"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Icon name="file-text" className="h-3.5 w-3.5" />
+                  View Resume &amp; PDF
+                </span>
                 <Icon name="arrow-up-right" className="h-3.5 w-3.5" />
               </a>
-            ))}
+            </div>
           </div>
+
+          {/* Simple English Story */}
+          <div>
+            <p className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">
+              <Icon name="sparkles" className="h-3.5 w-3.5" />
+              04 / About Me &amp; Client Reviews
+            </p>
+            <h2 className="mt-2 font-heading text-[32px] font-bold tracking-[-0.03em] text-ink sm:text-[40px]">
+              I learn fast by building and shipping real work.
+            </h2>
+            <p className="mt-4 text-[16px] leading-[1.65] text-ink-soft">
+              Most engineers learn only inside college classrooms. I learned by taking responsibility for {sitesShipped}+ live websites and software tools for real paying businesses. From making online medicine search super fast, to building Android inspection apps that work in signal-free basements, I enjoy solving practical problems cleanly.
+            </p>
+
+            <dl className="mt-7 divide-y divide-line border-y border-line">
+              {profileRows.map((row) => (
+                <div key={row.label} className="grid gap-1 py-3.5 sm:grid-cols-[130px_minmax(0,1fr)] sm:gap-6">
+                  <dt className="font-mono text-xs font-semibold uppercase tracking-[0.06em] text-muted-foreground">
+                    {row.label}
+                  </dt>
+                  <dd className="text-[14px] font-semibold text-ink">{row.value}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </div>
+
+        {/* Client Quotes */}
+        <div className="mt-12 grid gap-5 lg:grid-cols-3">
+          {testimonials.map((t) => (
+            <figure key={t.author} className="flex flex-col justify-between rounded-2xl border border-line bg-paper p-6">
+              <blockquote className="text-[14px] leading-[1.65] text-ink-soft">
+                &ldquo;{t.quote}&rdquo;
+              </blockquote>
+              <figcaption className="mt-5 border-t border-line pt-3.5">
+                <p className="font-heading text-[14px] font-bold text-ink">{t.author}</p>
+                <p className="text-xs text-muted-foreground">{t.role}</p>
+              </figcaption>
+            </figure>
+          ))}
         </div>
       </div>
     </section>

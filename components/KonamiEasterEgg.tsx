@@ -56,7 +56,7 @@ export default function KonamiEasterEgg() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[120] flex items-end justify-center p-6">
-      <div className="w-full max-w-2xl rounded-2xl border border-primary/20 bg-white px-6 py-5 shadow-card-lg">
+      <div className="w-full max-w-2xl rounded-2xl border border-primary/20 bg-white px-6 py-5 shadow-elevated">
         <p className="text-sm font-bold text-primary">
           🎉 You found the easter egg! Hire Varun — he ships clean.
         </p>

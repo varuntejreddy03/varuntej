@@ -1,258 +1,259 @@
-// Central portfolio content keeps all owner data, sections, and UI metadata in one source of truth.
+// Clean, plain-English single source of truth aligned strictly with Varun's completed platforms + ongoing startup build.
 import { shippedSites } from '@/lib/shipped';
 
-export type ProjectItem = {
+export type CaseStudy = {
   id: string;
+  index: string;
   title: string;
-  kind: string;
-  tagline: string;
-  description: string;
+  subtitle: string;
+  category: string;
+  period: string;
+  status: string;
+  glow: string;
+  summary: string;
+  desktopImage: string;
+  mobileImage?: string;
   metrics: { value: string; label: string }[];
+  highlights: string[];
   tags: string[];
   liveUrl?: string;
-  repoUrl?: string;
+  extraLinks?: { label: string; url: string }[];
 };
 
 export const owner = {
-  name: 'Varun Tej Reddy N',
-  role: 'Full Stack Developer + AI Engineer',
+  name: 'Varun Tej Reddy Nallavelli',
+  shortName: 'Varun Tej',
+  role: 'Full Stack & Mobile Software Engineer',
   location: 'Hyderabad, India',
-  email: 'hello@varuntej.online',
+  email: 'varuntejreddy03@gmail.com',
   phone: '+91-8374967870',
   linkedin: 'https://linkedin.com/in/nvaruntej',
   github: 'https://github.com/varuntejreddy03',
-  portfolio: 'https://varuntej.online',
-  education: 'B.Tech CSE - KMCE, Hyderabad',
-  educationMeta: 'Expected May 2027 - CGPA 7.0',
+  portfolio: 'https://varuntej.in',
+  education: 'B.Tech in Computer Science & Cyber Security — KMCE, Hyderabad',
+  educationMeta: 'Expected May 2027 · CGPA 7.0 / 10.0',
   githubUsername: 'varuntejreddy03',
+  resumePdfUrl: '/VarunTej_Reddy_Resume.pdf',
 } as const;
 
 export const sitesShipped = shippedSites.length;
 
 export const navLinks = [
-  { name: 'Services', href: '#services' },
-  { name: 'Case studies', href: '#work' },
-  { name: 'Portfolio', href: '#shipped' },
-  { name: 'Process', href: '#process' },
+  { name: 'Work', href: '#work' },
+  { name: 'Experience', href: '#experience' },
+  { name: `${sitesShipped}+ Websites`, href: '#shipped' },
   { name: 'About', href: '#about' },
 ] as const;
 
-export const projectItems: ProjectItem[] = [
+export const caseStudies: CaseStudy[] = [
   {
-    id: 'medrag',
-    title: 'MedRAG',
-    kind: 'AI System',
-    tagline: 'Grounded medical answers in 2–3 seconds.',
-    description:
-      'A medical retrieval-augmented generation backend over a 4.4GB FAISS index. FastAPI services secured with JWT + RBAC, packaged in Docker and deployed on AWS EC2/S3.',
+    id: 'flymeds',
+    index: '01',
+    title: 'FlyMeds',
+    subtitle: 'Online Pharmacy Store & Fast Search Platform',
+    category: 'Healthcare Web App',
+    period: '2025 – 2026',
+    status: 'Live Website',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.25), transparent 70%)',
+    summary:
+      'An online medicine store handling over 5,200 products. People can search medicines by brand or salt name, upload prescriptions for pharmacist approval, and place orders smoothly.',
+    desktopImage: '/previews/flymeds-desktop.jpg',
+    mobileImage: '/previews/flymeds-mobile.jpg',
     metrics: [
-      { value: '4.4GB', label: 'FAISS index' },
-      { value: '2–3s', label: 'Response time' },
-      { value: 'JWT+RBAC', label: 'Access control' },
+      { value: '15× faster', label: 'Search speed (420ms → 28ms)' },
+      { value: '82%', label: 'Lower server database load' },
+      { value: '93+', label: 'Automated safety tests' },
     ],
-    tags: ['FastAPI', 'Python', 'FAISS', 'RAG', 'Gemini', 'Docker', 'AWS'],
-    liveUrl: 'https://medrag.site',
-    repoUrl: 'https://github.com/varuntejreddy03/medrag_backend',
+    highlights: [
+      'Built fast fuzzy search across 5,200+ medicines and 5,000+ clean web pages.',
+      'Added Redis caching so the database stays fast even when many users visit at once.',
+      'Protected stock numbers during busy checkouts and automated proper GST billing.',
+    ],
+    tags: ['Next.js', 'React', 'TypeScript', 'Node.js', 'PostgreSQL', 'Redis', 'Docker'],
+    liveUrl: 'https://flymeds.in',
   },
   {
-    id: 'palavu-centre',
-    title: 'Palavu Centre Ordering',
-    kind: 'Full Stack Platform',
-    tagline: 'Restaurant ordering, payments and a live admin.',
-    description:
-      'Customer storefront, admin dashboard and an Express 5 API for a Godavari cuisine restaurant. Neon Postgres via Prisma, Razorpay payment verification, Socket.IO live order updates, JWT cookie auth with CSRF protection and rate limiting.',
+    id: 'drive-shine',
+    index: '02',
+    title: 'Drive Shine',
+    subtitle: 'Car Inspection Website & Offline Android App',
+    category: 'Mobile App + Cloud Tool',
+    period: '2026',
+    status: 'Live Platform',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(239, 68, 68, 0.24), transparent 70%)',
+    summary:
+      'Replaced messy paper car checklists across 12 cities with a fast mobile inspection app. Field inspectors capture photos and complete 40-point checks even inside underground parking garages with zero signal.',
+    desktopImage: '/previews/driveshine-desktop.jpg',
+    mobileImage: '/previews/driveshine-mobile.jpg',
     metrics: [
-      { value: '3', label: 'Apps: store, admin, API' },
-      { value: 'Live', label: 'Socket.IO orders' },
-      { value: 'Razorpay', label: 'Payments' },
+      { value: '680+', label: 'Audits & 15,700+ car photos' },
+      { value: '96%', label: 'Smaller photo uploads' },
+      { value: '<1 sec', label: 'Instant 12-page PDF reports' },
     ],
-    tags: ['React', 'Express', 'Prisma', 'Postgres', 'Socket.IO', 'Razorpay'],
-    liveUrl: 'https://rjmpalavucentre.com',
-    repoUrl: 'https://github.com/rajamahendravarampalavu/palavucentre-backend',
+    highlights: [
+      'Saves full inspection progress offline on the phone and syncs automatically when signal returns.',
+      'Shrinks high-res photos from ~8 MB down to ~260 KB on the phone before uploading.',
+      'Creates ready-to-share 12-page PDF inspection certificates right on the device.',
+    ],
+    tags: ['React', 'TypeScript', 'Capacitor Android', 'Cloudflare Workers', 'Cloudflare R2', 'IndexedDB'],
+    liveUrl: 'https://driveshine.co.in',
   },
   {
-    id: 'optifirst-pos',
-    title: 'OptiFirst POS',
-    kind: 'Business Software',
-    tagline: 'Paper sales sheets, replaced.',
-    description:
-      'A mobile-first daily sales and stock reporting app. Staff submit reports from their phones; admins get dashboards, charts and one-click PDF / Excel exports, with Google Sheets as the database via an Apps Script API.',
+    id: 'waybond',
+    index: '03',
+    title: 'WayBond',
+    subtitle: 'Social Travel App & Website (Ongoing Startup Build)',
+    category: 'React Native & Backend',
+    period: '2026 – Present',
+    status: 'Ongoing Build',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.25), transparent 70%)',
+    summary:
+      'A social travel platform we are building where friends and small groups plan trips together, vote on itineraries, chat in real time, and find trusted travel companions across mobile and web.',
+    desktopImage: '/previews/waybond-desktop.jpg',
+    mobileImage: '/previews/waybond-mobile.jpg',
     metrics: [
-      { value: 'PWA', label: 'Mobile-first' },
-      { value: 'PDF+XLSX', label: 'Exports' },
-      { value: 'Sheets', label: 'Zero-cost backend' },
+      { value: '82', label: 'Mobile screens built' },
+      { value: '57', label: 'Backend API endpoints' },
+      { value: '30/30', label: 'Automated tests passing' },
     ],
-    tags: ['React', 'TypeScript', 'Apps Script', 'Recharts', 'jsPDF'],
-    repoUrl: 'https://github.com/betterbirdtz/OptiFirst-POS',
+    highlights: [
+      'Built 82 React Native screens covering home feed, search, trip planner, polls, and group chat.',
+      'Created secure phone OTP logins, image uploads, and safe seat booking checks on the backend.',
+      'Tested end-to-end against real PostgreSQL and Redis databases with zero failing checks.',
+    ],
+    tags: ['React Native (Expo)', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'AWS S3'],
   },
   {
-    id: 'kmce-cricket',
-    title: 'KMCE Cricket Portal',
-    kind: 'Realtime Web App',
-    tagline: 'Live tournament operations for a whole campus.',
-    description:
-      'Real-time cricket operations portal for KMCE: tournaments, fixtures, live scores and player management, with role-based access for admins, organizers and teams.',
+    id: 'client-platforms',
+    index: '04',
+    title: 'Nova Sitara & Ordering Platforms',
+    subtitle: 'Business Portals, Admin Dashboards & Live Kitchen Orders',
+    category: 'Client Web Systems · StaffArc',
+    period: '2025 – 2026',
+    status: 'Live Platforms',
+    glow: 'radial-gradient(circle at 50% 0%, rgba(139, 92, 246, 0.26), transparent 70%)',
+    summary:
+      'Custom web applications built for real businesses—including a bilingual corporate portal & Admin Panel (Nova Sitara) plus direct food ordering sites with live kitchen dashboards (Palavu Centre & Brent Street Pizza).',
+    desktopImage: '/previews/novasitara-desktop.jpg',
+    mobileImage: '/previews/novasitara-mobile.jpg',
     metrics: [
-      { value: '500+', label: 'Players' },
-      { value: '10', label: 'Teams' },
-      { value: 'Realtime', label: 'Supabase sync' },
+      { value: 'Live', label: 'Instant kitchen order alerts' },
+      { value: '0%', label: 'Third-party app commission' },
+      { value: '60+', label: 'Client sites delivered' },
     ],
-    tags: ['React', 'Supabase', 'SQL', 'RBAC', 'Realtime'],
-    liveUrl: 'https://kmcecricket.varuntej.online/',
-    repoUrl: 'https://github.com/varuntejreddy03/kmcesports',
+    highlights: [
+      'Nova Sitara: Bilingual corporate portal plus private Admin Panel to update jobs and pages easily.',
+      'Palavu Centre & Brent Street Pizza: Direct online food ordering with live order boards and Razorpay payments.',
+      'Story Online: Clean online clothing store built with React, Express, and PostgreSQL.',
+    ],
+    tags: ['React', 'Next.js', 'NestJS', 'Express', 'PostgreSQL', 'Socket.IO', 'Razorpay'],
+    liveUrl: 'https://novasitara.com',
+    extraLinks: [
+      { label: 'Palavu Centre', url: 'https://rjmpalavucentre.com' },
+      { label: 'Brent Street', url: 'https://brentstreetpizza.com.au' },
+    ],
   },
+];
+
+// Kept purely as concise project names per user instruction (without large headings or claims).
+export const otherExplorations: readonly string[] = [
+  'MedRAG',
+  'IRA Voice Agent',
+  'OptiFirst POS',
+  'Gmail Intelligence',
 ];
 
 export const experienceTimeline = [
   {
-    role: 'Full Stack Developer Intern',
+    role: 'Full Stack Developer (Intern)',
     company: 'StaffArc',
-    meta: 'Remote',
-    period: 'February 2026 - Present',
-    type: 'engineering',
-    bullets: [
-      'Design, build and launch client websites in agile sprint cycles, from brief to production deploy.',
-      'Shipped sites for restaurants, interiors studios, logistics firms, agencies, clinics and SaaS brands in India, the UK, the US and Australia.',
-      'Own cross-device QA, SEO basics and performance tuning on every launch.',
+    meta: 'Remote · Client Websites & Software',
+    period: 'Feb 2026 – Present',
+    icon: 'briefcase' as const,
+    points: [
+      'Talked directly with clients in India, the UK, the US, and Australia to design, build, and launch 60+ live websites with custom domains—always hitting launch deadlines.',
+      'Built custom admin panels and business websites (Nova Sitara, Brent Street Pizza, Story Online) and solved 20+ server issues quickly.',
+      'Also explored AI voice assistants and workflow tools like IRA Voice Agent.',
     ],
-    tags: ['React.js', 'Next.js', 'Client Delivery'],
+    stack: ['React', 'Next.js', 'TypeScript', 'NestJS', 'PostgreSQL', 'Linux VPS', 'Nginx'],
   },
   {
     role: 'Freelance Full Stack Developer',
-    company: 'Independent',
+    company: 'Independent Client Work',
     meta: 'Hyderabad, India',
-    period: '2025 - Present',
-    type: 'client',
-    bullets: [
-      'End-to-end builds for small businesses: design, development, hosting, domains and handover.',
-      'Full stack products beyond marketing sites, including ordering platforms and the OptiFirst POS reporting app.',
+    period: 'Dec 2024 – Present',
+    icon: 'code' as const,
+    points: [
+      'Built full web and mobile apps from start to finish for small businesses and founders—handling UI design, backend APIs, databases, payments, and hosting.',
+      'Shipped FlyMeds (online pharmacy), Drive Shine (offline Android inspection app), and Palavu Centre (direct restaurant ordering).',
     ],
-    tags: ['Full Stack', 'Cloud Deploy', 'Ownership'],
+    stack: ['Next.js', 'Node.js', 'React Native', 'Cloudflare', 'PostgreSQL', 'Redis', 'Docker'],
   },
   {
-    role: 'B.Tech CSE',
-    company: 'KMCE, Hyderabad',
-    meta: 'CGPA 7.0',
-    period: 'Expected May 2027',
-    type: 'academic',
-    bullets: [
-      'Building industry-ready full stack and AI systems alongside the core CS curriculum.',
-      'Turned campus needs into production systems such as the KMCE Cricket Portal.',
+    role: 'B.Tech — Computer Science & Cyber Security',
+    company: 'Keshav Memorial College of Engineering',
+    meta: 'Hyderabad · CGPA 7.0 / 10.0',
+    period: '2023 – May 2027',
+    icon: 'graduation' as const,
+    points: [
+      'Studying core programming, databases, networks, and web security—using safe authentication and data protection in real apps.',
+      'Built campus tools like the KMCE Cricket Portal alongside prototype experiments such as MedRAG.',
     ],
-    tags: ['Systems', 'Applied CS'],
+    stack: ['DSA', 'DBMS', 'Operating Systems', 'Computer Networks', 'Web Security'],
   },
 ] as const;
 
-export const skillCategories = [
+export const skillGroups = [
   {
-    name: 'Frontend',
-    description: 'Production UI delivery for fast-moving client work and polished portfolio-grade interfaces.',
-    skills: ['React.js', 'Next.js', 'TypeScript', 'JavaScript ES6+', 'Tailwind CSS'],
+    title: 'Languages',
+    icon: 'code' as const,
+    items: ['JavaScript', 'TypeScript', 'Python', 'Java', 'SQL', 'HTML & CSS'],
   },
   {
-    name: 'Backend + AI',
-    description: 'API design, auth, and retrieval workflows for apps that blend web systems with intelligence.',
-    skills: [
-      'Node.js',
-      'FastAPI',
-      'Python',
-      'RESTful APIs',
-      'GraphQL',
-      'JWT',
-      'RBAC',
-      'Supabase',
-      'RAG',
-      'FAISS',
-      'LLMs',
-      'Gemini API',
-      'Prompt Engineering',
-      'Vector DBs',
-    ],
+    title: 'Web & Mobile Apps',
+    icon: 'smartphone' as const,
+    items: ['React Native (Expo)', 'React.js', 'Next.js', 'Capacitor Android', 'Tailwind CSS', 'IndexedDB'],
   },
   {
-    name: 'Cloud',
-    description: 'Deployment and release tooling for reliable launches, automation, and performance visibility.',
-    skills: [
-      'AWS (EC2/S3/RDS)',
-      'Docker',
-      'GitHub Actions',
-      'CI/CD',
-      'Vercel',
-      'Netlify',
-      'GA4',
-      'Lighthouse',
-      'SEO',
-      'Agile',
-    ],
+    title: 'Backend & APIs',
+    icon: 'layers' as const,
+    items: ['Node.js', 'NestJS', 'Express.js', 'FastAPI', 'Cloudflare Workers', 'REST APIs', 'WebSockets'],
   },
   {
-    name: 'Learning',
-    description: 'Areas being actively pushed deeper to expand systems thinking and AI product depth.',
-    skills: ['LangChain', 'OpenAI API', 'Pinecone', 'Weaviate', 'System Design', 'DSA'],
+    title: 'Databases & Cloud',
+    icon: 'database' as const,
+    items: ['PostgreSQL', 'MongoDB', 'Redis', 'Prisma', 'Cloudflare R2 & D1', 'AWS (EC2, S3)', 'Docker'],
+  },
+  {
+    title: 'Testing & Safety',
+    icon: 'shield' as const,
+    items: ['Vitest', 'Jest', 'End-to-End Tests', 'Safe Logins (JWT / OTP)', 'HMAC & Password Hashing', 'GitHub Actions'],
   },
 ] as const;
-
-export const skillTooltips: Record<string, string> = {
-  'React.js': 'Used across 58 shipped client websites and the KMCE Cricket Portal.',
-  'Next.js': 'Used in client delivery work and portfolio-grade product builds.',
-  TypeScript: 'Used in production UI systems and portfolio engineering work.',
-  'JavaScript ES6+': 'Core language across every shipped frontend project.',
-  'Tailwind CSS': 'Used to build the portfolio and client interfaces fast without UI bloat.',
-  'Node.js': 'Used in end-to-end full stack delivery and custom backend work.',
-  FastAPI: 'Used in MedRAG for secure, production-style API delivery.',
-  Python: 'Core language for MedRAG, automation, and AI workflows.',
-  'RESTful APIs': 'Used across freelance and client integrations.',
-  GraphQL: 'Included in active backend capability set for flexible data access.',
-  JWT: 'Used in MedRAG auth and secure API workflows.',
-  RBAC: 'Used in MedRAG and KMCE Cricket Portal access control.',
-  Supabase: 'Used in KMCE Cricket Portal for real-time data and auth.',
-  RAG: 'Shipped in MedRAG with a large FAISS-backed retrieval layer.',
-  FAISS: 'Used in a 4.4GB index powering MedRAG.',
-  LLMs: 'Applied in MedRAG and ongoing AI systems work.',
-  'Gemini API': 'Used in MedRAG for retrieval-backed generation.',
-  'Prompt Engineering': 'Used in AI product workflows and RAG tuning.',
-  'Vector DBs': 'Used in retrieval systems and current learning tracks.',
-  'AWS (EC2/S3/RDS)': 'Used to deploy MedRAG and production services.',
-  Docker: 'Used to package MedRAG and cloud-ready backend services.',
-  'GitHub Actions': 'Used for CI/CD and release automation workflows.',
-  'CI/CD': 'Used in deployment pipelines and release checks.',
-  Vercel: 'Used for fast frontend deployment workflows.',
-  Netlify: 'Used for client and landing-page deployment options.',
-  GA4: 'Used for client analytics and conversion visibility.',
-  Lighthouse: 'Used to keep shipped experiences honest on performance.',
-  SEO: 'Used on client launches to improve discoverability.',
-  Agile: 'Used across sprint delivery work.',
-  LangChain: 'Currently exploring orchestration patterns for agentic AI.',
-  'OpenAI API': 'Current learning focus for production-ready AI systems.',
-  Pinecone: 'Learning vector infra tradeoffs for future RAG iterations.',
-  Weaviate: 'Exploring alternative vector database ergonomics.',
-  'System Design': 'Improving architecture decisions for larger systems.',
-  DSA: 'Ongoing fundamentals work for interviews and problem solving.',
-};
 
 export const testimonials = [
   {
     author: 'The Market Titans',
-    role: 'Client Review',
+    role: 'Finance & Consulting Brand',
     quote:
-      'Thank you Varun for your patience and understanding what I needed. The delivery was right on time. Highly recommend your work. Also, I have another website planned - will keep you posted.',
+      'Thank you Varun for your patience and understanding what I needed. The delivery was right on time. Highly recommend your work.',
   },
   {
     author: 'Aikya Spaces',
-    role: 'Client Review',
+    role: 'Interior Design Studio, Bengaluru',
     quote:
-      'Really impressed by your work. Very quick and impressive. The patience and understanding of customer needs is a great quality in a professional career.',
+      'Really impressed by your work — fast, thoughtful execution and genuine patience understanding customer requirements.',
   },
   {
     author: 'Bhargav Majji',
     role: 'Founder & CEO, SABP Technologies LLP',
     quote:
-      'The website showcases a clean, modern design reflecting a strong brand identity. Intuitive navigation makes it easy for visitors to explore. Special appreciation to Varun for dedicated effort and execution. Thank you for the swift service and timely support.',
+      'Clean, modern design reflecting strong brand identity and easy navigation. Special appreciation to Varun for swift execution and reliable support.',
   },
 ] as const;
 
 export const liveProjectConfig = {
-  name: 'MedRAG v2 - Agentic AI upgrade',
+  name: 'WayBond — Mobile & Web App',
   status: 'active' as const,
-  repository: 'medrag_backend',
+  repository: 'waybond',
 };

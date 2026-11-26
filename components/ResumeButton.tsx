@@ -71,7 +71,13 @@ export default function ResumeButton({
     } finally {
       setBusy(false);
       if (mode === 'download') {
-        window.open(href, '_blank', 'noopener,noreferrer');
+        const link = document.createElement('a');
+        link.href = href;
+        link.download = 'VarunTej_Reddy_Resume.pdf';
+        link.rel = 'noopener noreferrer';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
       } else {
         router.push(href);
       }

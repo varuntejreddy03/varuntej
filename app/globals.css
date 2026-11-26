@@ -1,26 +1,26 @@
-/* Portfolio design system — warm paper, ink type, one cobalt accent. */
+/* Editorial Swiss Gallery Design System + Atmospheric Aurora Glow & Card Spotlight Motion */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --paper: #f5f3ee;
+  --paper: #fafaf8;
   --surface: #ffffff;
-  --ink: #15140f;
-  --ink-soft: #3a3833;
-  --muted: #5e5b53;
-  --line: #e2ded5;
-  --accent: #2f4bff;
-  --accent-soft: #e9ecff;
-  --night: #121210;
+  --ink: #111110;
+  --ink-soft: #3f3e3a;
+  --muted: #68655e;
+  --line: #e6e4dd;
+  --accent: #2563eb;
+  --accent-soft: #eff4ff;
+  --night: #141413;
   --font-sans: var(--font-body);
   --font-heading: var(--font-display);
-  --font-serif: var(--font-serif-display);
+  --font-code: var(--font-mono);
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 80px;
+  scroll-padding-top: 84px;
 }
 
 body {
@@ -31,13 +31,17 @@ body {
   background: var(--paper);
   color: var(--ink-soft);
   font-size: 15px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: var(--font-heading), 'Bricolage Grotesque', system-ui, sans-serif;
+  font-family: var(--font-heading), 'Space Grotesk', system-ui, sans-serif;
   color: var(--ink);
   letter-spacing: -0.03em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-code), 'JetBrains Mono', monospace;
 }
 
 a {
@@ -57,7 +61,8 @@ a {
 }
 
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
@@ -65,17 +70,39 @@ a {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #cfcbc1;
+  background: #d5d2c8;
   border-radius: 999px;
 }
 
-/* Fade-in on scroll */
+::-webkit-scrollbar-thumb:hover {
+  background: #b5b1a6;
+}
+
+/* Subtle engineering grid + soft atmospheric aurora sweep */
+.engineering-grid {
+  background-image:
+    radial-gradient(ellipse 75% 50% at 72% 18%, rgba(37, 99, 235, 0.085) 0%, transparent 65%),
+    radial-gradient(ellipse 55% 45% at 15% 10%, rgba(16, 185, 129, 0.06) 0%, transparent 60%),
+    radial-gradient(rgba(17, 17, 16, 0.06) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+}
+
+/* Studio dark noise backdrop */
+.studio-grain {
+  background-image:
+    radial-gradient(circle at 50% -10%, rgba(37, 99, 235, 0.14), transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 100% 100%, 22px 22px;
+}
+
+/* Safe progressive reveal that is never trapped invisible */
 .section-fade {
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.section-fade.is-pending {
   opacity: 0;
-  transform: translateY(20px);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(18px);
 }
 
 .section-fade.is-visible {
@@ -83,9 +110,57 @@ a {
   transform: translateY(0);
 }
 
-/* Horizontal ticker */
+/* Editorial hero entrance */
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-stagger {
+  animation: heroRise 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-delay-1 { animation-delay: 60ms; }
+.hero-delay-2 { animation-delay: 140ms; }
+.hero-delay-3 { animation-delay: 220ms; }
+.hero-delay-4 { animation-delay: 300ms; }
+
+/* Card elevation + tactile sheen */
+.bento-card {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+.bento-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 48px -16px rgba(17, 17, 16, 0.13);
+  border-color: #c5c1b5;
+}
+
+.bento-card-dark {
+  transition:
+    transform 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease;
+}
+
+.bento-card-dark:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 52px -16px rgba(37, 99, 235, 0.22);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+/* Smooth horizontal ticker */
 .marquee-track {
-  animation: marquee 160s linear infinite;
+  animation: marquee 42s linear infinite;
 }
 
 .marquee:hover .marquee-track {
@@ -97,23 +172,9 @@ a {
   to { transform: translateX(-50%); }
 }
 
-/* Subtle paper grain on dark panels */
-.grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px);
-  background-size: 22px 22px;
-}
-
-.terminal-toast-enter {
-  animation: toastIn 0.25s ease-out forwards;
-}
-
-@keyframes toastIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
-  .section-fade { opacity: 1; transform: none; transition: none; }
+  .hero-stagger { animation: none; }
+  .section-fade, .bento-card, .bento-card-dark { transition: none; transform: none !important; opacity: 1 !important; }
 }

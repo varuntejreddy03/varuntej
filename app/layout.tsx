@@ -1,49 +1,51 @@
-// Root layout — Bricolage Grotesque headings, Figtree body, Instrument Serif accents.
+// Root layout — Space Grotesk display headings, Plus Jakarta Sans body, JetBrains Mono metrics & code.
 import type { Metadata } from 'next';
 import { Analytics } from '@vercel/analytics/react';
-import { Bricolage_Grotesque, Figtree, Instrument_Serif } from 'next/font/google';
+import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from 'next/font/google';
 import './globals.css';
+import '../cursor.css';
 
-const bricolage = Bricolage_Grotesque({
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
   variable: '--font-display',
   display: 'swap',
-  weight: ['400', '500', '600', '700'],
+  weight: ['500', '600', '700'],
 });
 
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  variable: '--font-serif-display',
-  display: 'swap',
-  weight: '400',
-  style: ['normal', 'italic'],
-});
-
-const figtree = Figtree({
+const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   variable: '--font-body',
   display: 'swap',
   weight: ['400', '500', '600', '700'],
 });
 
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ['latin'],
+  variable: '--font-mono',
+  display: 'swap',
+  weight: ['400', '500', '600'],
+});
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://varuntej.online'),
-  title: 'Varun Tej — Websites & Custom Software for Businesses | Hyderabad',
+  metadataBase: new URL('https://varuntej.in'),
+  title: 'Varun Tej Reddy — Software Engineer | Full Stack, React Native & AI Systems',
   description:
-    'Business websites and custom software by Varun Tej, a full stack developer in Hyderabad. 58 websites launched for businesses in India, the UK, the US and Australia, plus ordering platforms and POS software.',
+    'Portfolio of Varun Tej Reddy Nallavelli, Full Stack & React Native Software Engineer in Hyderabad. 64 live production deployments across 4 countries, FlyMeds, Drive Shine, WayBond, IRA AI Voice Agent, and MedRAG.',
   alternates: {
-    canonical: 'https://varuntej.online',
+    canonical: 'https://varuntej.in',
   },
   openGraph: {
-    title: 'Varun Tej — Websites & Custom Software',
-    description: '58 business websites launched, plus ordering platforms, POS software and AI systems.',
-    url: 'https://varuntej.online',
+    title: 'Varun Tej Reddy — Full Stack & React Native Software Engineer',
+    description:
+      'Production web platforms, React Native & Android apps, and real-time AI systems built end-to-end.',
+    url: 'https://varuntej.in',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Varun Tej — Websites & Custom Software',
-    description: '58 business websites launched, plus ordering platforms, POS software and AI systems.',
+    title: 'Varun Tej Reddy — Full Stack & React Native Software Engineer',
+    description:
+      'Production web platforms, React Native & Android apps, and real-time AI systems built end-to-end.',
   },
 };
 
@@ -55,13 +57,13 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bricolage.variable} ${figtree.variable} ${instrumentSerif.variable}`}
+      className={`${spaceGrotesk.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`}
       suppressHydrationWarning
     >
       <head>
-        <link rel="canonical" href="https://varuntej.online" />
+        <link rel="canonical" href="https://varuntej.in" />
       </head>
-      <body className="bg-paper font-sans text-ink-soft antialiased">
+      <body className="bg-paper font-sans text-ink-soft antialiased selection:bg-primary selection:text-white">
         {children}
         <Analytics />
       </body>

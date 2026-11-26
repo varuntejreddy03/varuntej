@@ -17,7 +17,7 @@ export default function Testimonials() {
 
         <div className="mt-7 grid gap-3 lg:mt-14 lg:grid-cols-3 lg:gap-6">
           {testimonials.map((item) => (
-            <figure key={item.author} className="flex flex-col rounded-[20px] border border-line bg-surface p-6 lg:rounded-3xl lg:p-9">
+            <figure key={item.author} className="stagger-child flex flex-col rounded-[20px] border border-line bg-surface card-hover p-6 lg:rounded-3xl lg:p-9">
               <span aria-hidden="true" className="block h-7 font-serif text-[56px] leading-[0.6] text-primary lg:h-9 lg:text-[72px]">
                 &ldquo;
               </span>
