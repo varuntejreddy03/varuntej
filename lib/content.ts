@@ -99,33 +99,8 @@ export const caseStudies: CaseStudy[] = [
     liveUrl: 'https://driveshine.co.in',
   },
   {
-    id: 'waybond',
-    index: '03',
-    title: 'WayBond',
-    subtitle: 'Social Travel App & Website (Ongoing Startup Build)',
-    category: 'React Native & Backend',
-    period: '2026 – Present',
-    status: 'Ongoing Build',
-    glow: 'radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.25), transparent 70%)',
-    summary:
-      'A social travel platform we are building where friends and small groups plan trips together, vote on itineraries, chat in real time, and find trusted travel companions across mobile and web.',
-    desktopImage: '/previews/waybond-desktop.jpg',
-    mobileImage: '/previews/waybond-mobile.jpg',
-    metrics: [
-      { value: '82', label: 'Mobile screens built' },
-      { value: '57', label: 'Backend API endpoints' },
-      { value: '30/30', label: 'Automated tests passing' },
-    ],
-    highlights: [
-      'Built 82 React Native screens covering home feed, search, trip planner, polls, and group chat.',
-      'Created secure phone OTP logins, image uploads, and safe seat booking checks on the backend.',
-      'Tested end-to-end against real PostgreSQL and Redis databases with zero failing checks.',
-    ],
-    tags: ['React Native (Expo)', 'Next.js', 'NestJS', 'PostgreSQL', 'Prisma', 'Redis', 'AWS S3'],
-  },
-  {
     id: 'client-platforms',
-    index: '04',
+    index: '03',
     title: 'Nova Sitara & Ordering Platforms',
     subtitle: 'Business Portals, Admin Dashboards & Live Kitchen Orders',
     category: 'Client Web Systems · StaffArc',
@@ -252,8 +227,3 @@ export const testimonials = [
   },
 ] as const;
 
-export const liveProjectConfig = {
-  name: 'WayBond — Mobile & Web App',
-  status: 'active' as const,
-  repository: 'waybond',
-};

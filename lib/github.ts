@@ -1,4 +1,4 @@
-// GitHub helpers power the live stats widget and current-project commit status API.
+// GitHub helpers power the live stats widget.
 import { formatTimeAgo } from '@/lib/utils';
 
 type Repo = {

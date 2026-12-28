@@ -51,17 +51,6 @@ export default function CommandPalette({
         },
       },
       {
-        id: 'waybond',
-        label: 'WayBond — Social Travel App & Website',
-        hint: 'Jump to section',
-        icon: 'smartphone',
-        group: 'Featured Work',
-        run: () => {
-          document.getElementById('waybond')?.scrollIntoView({ behavior: 'smooth' });
-          onClose();
-        },
-      },
-      {
         id: 'nova-sitara',
         label: 'Nova Sitara & Ordering Platforms',
         hint: 'Jump to section',

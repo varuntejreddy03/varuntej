@@ -111,7 +111,7 @@ export default function Projects() {
                           <span className="h-1.5 w-1.5 rounded-full bg-[#27C93F]" />
                         </div>
                         <span className="font-mono text-[10px] text-white/55">
-                          {study.liveUrl ? study.liveUrl.replace(/^https?:\/\//, '') : 'waybond.app · preview'}
+                          {study.liveUrl ? study.liveUrl.replace(/^https?:\/\//, '') : 'preview'}
                         </span>
                         <span className="w-6" aria-hidden="true" />
                       </div>

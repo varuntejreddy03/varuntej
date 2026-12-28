@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://varuntej.in'),
   title: 'Varun Tej Reddy — Full Stack Developer',
   description:
-    'Portfolio of Varun Tej Reddy Nallavelli, Full Stack Developer in Hyderabad. Live client websites and web platforms including FlyMeds, Drive Shine, and WayBond.',
+    'Portfolio of Varun Tej Reddy Nallavelli, Full Stack Developer in Hyderabad. Live client websites and web platforms including FlyMeds and Drive Shine.',
   alternates: {
     canonical: 'https://varuntej.in',
   },

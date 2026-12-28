@@ -53,20 +53,6 @@ const spotlightTabs: SpotlightTab[] = [
     targetAnchor: '#drive-shine',
   },
   {
-    id: 'waybond',
-    label: 'WayBond',
-    badge: 'Startup Build',
-    title: 'Social Travel App & Website (Ongoing)',
-    subtitle: 'Plan trips together, vote on itineraries, and chat with companions.',
-    domain: 'waybond · active build',
-    glow: 'radial-gradient(circle at 50% 0%, rgba(249, 115, 22, 0.26), transparent 72%)',
-    desktopImage: '/previews/waybond-desktop.jpg',
-    mobileImage: '/previews/waybond-mobile.jpg',
-    statText: '82 screens · 57 APIs',
-    statIcon: 'smartphone',
-    targetAnchor: '#waybond',
-  },
-  {
     id: 'client-platforms',
     label: 'Nova Sitara',
     badge: '60+ Sites',
@@ -86,7 +72,6 @@ const spotlightTabs: SpotlightTab[] = [
 const marqueeBrands = [
   'FlyMeds · Pharmacy',
   'Drive Shine · Auto PDI',
-  'WayBond · Social Travel',
   'Nova Sitara · Consulting',
   'Palavu Centre · Ordering',
   'Brent Street Pizza · AU',
