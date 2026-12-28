@@ -44,7 +44,7 @@ function Header({ onOpenCommand }: { onOpenCommand?: () => void }) {
               </span>
               <span className="hidden items-center gap-1.5 font-mono text-[11px] text-muted-foreground sm:inline-flex">
                 <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                Full Stack &amp; Mobile Engineer
+                Full Stack Developer
               </span>
             </div>
           </a>

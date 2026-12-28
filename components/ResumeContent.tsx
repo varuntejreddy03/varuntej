@@ -21,11 +21,11 @@ export default function ResumeContent() {
           </a>
 
           <ResumeButton
-            label="Download PDF"
+            label="View Resume"
             href={owner.resumePdfUrl}
-            mode="download"
+            mode="view"
             showCount={false}
-            icon="download"
+            icon="file-text"
             className="h-10 rounded-full border-0 bg-ink px-5 text-sm font-semibold text-white hover:bg-primary"
           />
         </div>
@@ -90,7 +90,7 @@ export default function ResumeContent() {
           <section className="border-b border-line py-7">
             <h2 className="font-mono text-xs font-semibold uppercase tracking-[0.14em] text-primary">Summary</h2>
             <p className="mt-3 text-[15px] leading-[1.7] text-ink-soft">
-              Full Stack &amp; Mobile Software Engineer who has built and launched {sitesShipped}+ live websites, online
+              Full Stack Developer who has built and launched {sitesShipped}+ live websites, online
               stores, and Android apps used by real businesses. Comfortable owning everything from clear UI design and
               database modeling to deployment and ongoing support.
             </p>

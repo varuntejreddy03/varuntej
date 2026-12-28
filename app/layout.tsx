@@ -28,24 +28,24 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://varuntej.in'),
-  title: 'Varun Tej Reddy — Software Engineer | Full Stack, React Native & AI Systems',
+  title: 'Varun Tej Reddy — Full Stack Developer',
   description:
-    'Portfolio of Varun Tej Reddy Nallavelli, Full Stack & React Native Software Engineer in Hyderabad. 64 live production deployments across 4 countries, FlyMeds, Drive Shine, WayBond, IRA AI Voice Agent, and MedRAG.',
+    'Portfolio of Varun Tej Reddy Nallavelli, Full Stack Developer in Hyderabad. Live client websites and web platforms including FlyMeds, Drive Shine, and WayBond.',
   alternates: {
     canonical: 'https://varuntej.in',
   },
   openGraph: {
-    title: 'Varun Tej Reddy — Full Stack & React Native Software Engineer',
+    title: 'Varun Tej Reddy — Full Stack Developer',
     description:
-      'Production web platforms, React Native & Android apps, and real-time AI systems built end-to-end.',
+      'Production websites and web platforms built and deployed end-to-end for real businesses.',
     url: 'https://varuntej.in',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Varun Tej Reddy — Full Stack & React Native Software Engineer',
+    title: 'Varun Tej Reddy — Full Stack Developer',
     description:
-      'Production web platforms, React Native & Android apps, and real-time AI systems built end-to-end.',
+      'Production websites and web platforms built and deployed end-to-end for real businesses.',
   },
 };
 

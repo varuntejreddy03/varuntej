@@ -117,7 +117,7 @@ export default function CommandPalette({
       },
       {
         id: 'resume-pdf',
-        label: 'Download Resume PDF',
+        label: 'View Resume',
         hint: '1-Page PDF',
         icon: 'download',
         group: 'Quick Actions',

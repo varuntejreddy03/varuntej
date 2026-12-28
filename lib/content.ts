@@ -23,7 +23,7 @@ export type CaseStudy = {
 export const owner = {
   name: 'Varun Tej Reddy Nallavelli',
   shortName: 'Varun Tej',
-  role: 'Full Stack & Mobile Software Engineer',
+  role: 'Full Stack Developer',
   location: 'Hyderabad, India',
   email: 'varuntejreddy03@gmail.com',
   phone: '+91-8374967870',
@@ -31,9 +31,9 @@ export const owner = {
   github: 'https://github.com/varuntejreddy03',
   portfolio: 'https://varuntej.in',
   education: 'B.Tech in Computer Science & Cyber Security — KMCE, Hyderabad',
-  educationMeta: 'Expected May 2027 · CGPA 7.0 / 10.0',
+  educationMeta: 'Expected May 2027',
   githubUsername: 'varuntejreddy03',
-  resumePdfUrl: '/VarunTej_Reddy_Resume.pdf',
+  resumePdfUrl: '/resume',
 } as const;
 
 export const sitesShipped = shippedSites.length;
@@ -60,8 +60,8 @@ export const caseStudies: CaseStudy[] = [
     desktopImage: '/previews/flymeds-desktop.jpg',
     mobileImage: '/previews/flymeds-mobile.jpg',
     metrics: [
-      { value: '15× faster', label: 'Search speed (420ms → 28ms)' },
-      { value: '82%', label: 'Lower server database load' },
+      { value: '5,200+', label: 'Medicines in the catalogue' },
+      { value: 'Brand + salt', label: 'Medicine search options' },
       { value: '93+', label: 'Automated safety tests' },
     ],
     highlights: [
@@ -192,7 +192,7 @@ export const experienceTimeline = [
   {
     role: 'B.Tech — Computer Science & Cyber Security',
     company: 'Keshav Memorial College of Engineering',
-    meta: 'Hyderabad · CGPA 7.0 / 10.0',
+    meta: 'Hyderabad',
     period: '2023 – May 2027',
     icon: 'graduation' as const,
     points: [

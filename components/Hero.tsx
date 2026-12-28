@@ -27,13 +27,13 @@ const spotlightTabs: SpotlightTab[] = [
     label: 'FlyMeds',
     badge: 'Live Store',
     title: 'Online Pharmacy · 5,200+ Medicines',
-    subtitle: 'Search results in 28ms, prescription upload, and smooth checkout.',
+    subtitle: 'Medicine search by brand or salt, prescription upload, and smooth checkout.',
     domain: 'flymeds.in',
     glow: 'radial-gradient(circle at 50% 0%, rgba(16, 185, 129, 0.28), transparent 72%)',
     desktopImage: '/previews/flymeds-desktop.jpg',
     mobileImage: '/previews/flymeds-mobile.jpg',
     url: 'https://flymeds.in',
-    statText: '15x faster search',
+    statText: '5,200+ medicines',
     statIcon: 'zap',
     targetAnchor: '#flymeds',
   },
@@ -138,7 +138,7 @@ export default function Hero() {
 
   const quickStats: { icon: IconName; value: string; label: string }[] = [
     { icon: 'globe', value: `${sitesShipped}+`, label: 'Live client websites launched across 4 countries' },
-    { icon: 'zap', value: '28ms', label: 'Instant medicine search across 5,200+ items' },
+    { icon: 'zap', value: '5,200+', label: 'Medicines searchable by brand or salt name' },
     { icon: 'smartphone', value: '680+', label: 'Offline car inspections & 15,700+ photos' },
     { icon: 'map-pin', value: '4 Countries', label: 'India, UK, United States & Australia' },
   ];
@@ -167,7 +167,7 @@ export default function Hero() {
             </h1>
 
             <p className="hero-stagger hero-delay-2 mt-4 max-w-[540px] text-[15.5px] leading-[1.65] text-ink-soft sm:text-[17px]">
-              Hi, I&apos;m <strong className="font-semibold text-ink">Varun Tej Reddy</strong>—a Full Stack &amp; Mobile Software Engineer. Across <strong className="font-semibold text-ink">StaffArc</strong> and freelance projects, I&apos;ve launched <strong className="font-semibold text-ink">{sitesShipped}+ real websites</strong>, online stores, and mobile apps from start to finish.
+              Hi, I&apos;m <strong className="font-semibold text-ink">Varun Tej Reddy</strong>—a Full Stack Developer. Across <strong className="font-semibold text-ink">StaffArc</strong> and freelance projects, I&apos;ve launched <strong className="font-semibold text-ink">{sitesShipped}+ real websites</strong>, online stores, and mobile apps from start to finish.
             </p>
 
             {/* Primary CTA actions wrapping cleanly at 390px */}

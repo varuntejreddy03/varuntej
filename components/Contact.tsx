@@ -31,7 +31,7 @@ export default function Contact() {
             Hiring a developer or need a product built?
           </h2>
           <p className="mt-4 max-w-[440px] text-[15px] leading-[1.65] text-white/75">
-            I&apos;m open to full-time Software Engineer roles and select website or app projects. Send a quick message and I&apos;ll reply within 24 hours.
+            I&apos;m open to full-time Full Stack Developer roles and select website or app projects. Send a quick message and I&apos;ll reply within 24 hours.
           </p>
 
           <div className="mt-6 flex flex-wrap gap-3">
