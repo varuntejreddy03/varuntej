@@ -3,7 +3,7 @@
 // Streamlined Editorial Flow with Global ⌘K / Ctrl+K Command Palette and copy feedback.
 import { useCallback, useEffect, useState } from 'react';
 import Header from '@/components/Header';
-import Hero from '@/components/Hero';
+import Hero from '@/components/CinematicHero';
 import Projects from '@/components/Projects';
 import Experience from '@/components/Experience';
 import Shipped from '@/components/Shipped';
@@ -40,7 +40,7 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen overflow-x-hidden bg-paper text-ink-soft">
+    <div className="min-h-screen overflow-x-clip bg-paper text-ink-soft">
       <Header onOpenCommand={() => setCommandOpen(true)} />
 
       <main className="relative z-10">
